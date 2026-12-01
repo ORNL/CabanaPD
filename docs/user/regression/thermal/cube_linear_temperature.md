@@ -1,6 +1,6 @@
 # Cube with linear temperature profile
 
-This regression test consists of the simplest possible test of macroscopic, uniaxial temperature transport.
+This regression test consists of the simplest possible test of macroscopic, uniaxial thermal transport.
 To remove the mechanics from this equation, the coefficient of thermal expansion $\alpha = 0$.
 
 ## Purpose
@@ -19,7 +19,7 @@ The particles are spaced equidistantly in each direction of the 3D space.
 
 ### Boundary Conditions
 
-To eliminate surface effects, the cubic domain is created with an additional $\delta$-thick layer of particles in each direction.
+To eliminate surface effects, the cubic domain is created with an additional $\delta$-thick layer of particles in each direction (the horizon distance for particle interactions).
 We will call this layer the boundary layer in the following text.
 
 In all of this boundary layer we apply a Dirichlet boundary condition of the temperature $T$ on the $\delta$ layer. Here the following temperature is imposed with $\Delta T = 1K$:
