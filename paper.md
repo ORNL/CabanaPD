@@ -177,7 +177,7 @@ Scaling up to 1000 nodes was also performed for both strong and weak tests on
 Frontier GPUs. Parallel efficiency of XXX was achieved across for this benchmark
 problem.
 
-![CabanaPD a) weak and b) strong scaling on Frontier.\label{fig2}](Fig2.png){width=100%}
+![CabanaPD a) weak and b) strong scaling on Frontier.\label{fig3}](Fig3.png){width=100%}
 
 # Research Impact Statement
 
