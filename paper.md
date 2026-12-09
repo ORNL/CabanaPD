@@ -154,15 +154,15 @@ visualization.
 Figure 1 exemplifies `CabanaPD`'s capabilities across mechanics, fracture,
 contact, granular media, and thermomechanics. All problems shown are available
 in the repository. The elastic wave problem shows the final state of a
-prescribed initial Gaussian displacement. The Kalthoff-Winkler problem shows the
+prescribed initial Gaussian displacement [@elastic-wave]. The Kalthoff-Winkler problem shows the
 strain energy density highlighting the characteristic crack angle from impact on
-a prenotched steel plate.
+a prenotched steel plate [@kalthoff-winkler].
 
 ![CabanaPD example problems: elastic wave, Kalthoff-Winkler, powder heap, fragmenting cylinder, thermal shock, and fiber composite.\label{fig1}](Fig1.png){width=100%}
 
  - Missing descriptions: Fig 1
-    - Fragmentation
-    - Thermomechanics
+    - Fragmentation [@fragmentation]
+    - Thermomechanics [@thermomechanics]
     - Heap
     - Composite
 
