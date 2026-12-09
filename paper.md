@@ -63,9 +63,13 @@ hardware, and programmable by end users [@ppp]. This is particularly necessary
 in relatively new methods such as peridynamics, introduced in 2000 by Silling
 [@silling].
 
-As a particularly computationally expensive method, with neighbor particle
-interactions easily into the thousands for well converged calculations,
-peridynamics can strongly benefit from the computational power of both GPUs and
+Peridynamic simulations require the computation of forces between neighbouring particles and the particle in question.
+To control the computational expense, we limit this to neighbouring particles that are within the sphere of radius r of the particle.
+Nevertheless, the calculation of all interactions with neighbouring particles is the computationally most expensive part and scales approximately cubic with r.
+Therefore, peridynamics is considered a computationally expensive method
+with interactions easily into the thousands for well converged calculations.
+Fortunately, this also is an opportunity for parallelization, as the forces on every particle can be computed in parallel in a memory-bound parallel for loop.
+Therefore, peridynamics can strongly benefit from the computational power of both GPUs and
 distributed computing. While there are many high-quality peridynamics solvers
 available in the literature, none can currently fully leverage leadership
 supercomputing capabilities or have clear paths to running on future hardware
@@ -105,25 +109,24 @@ capabilities.
 
 # Software Design
 
-The design of `CabanaPD` centers around the fundamental physics for a
-peridynamics simulation discretized using particles: the force model defining
-interactions between particles and the integration scheme to update particle
-positions. The `Particles` class stores all per-particle fields with flexibility
+The design of `CabanaPD` centers around the fundamental components of a peridynamics simulation discretized using particles:
+The forces constituting the interaction between particles need to be defined and the displacement of the particles needs to be integrated in time.
+The `Particles` class stores all per-particle fields with flexibility
 across different types of simulations, the `Forces` are calculated using those
 fields and the user-specified `ForceModel` (or other models which define the
 same interfaces), and either `VelocityVerlet` explicit time stepping or adaptive
 dynamic relaxation (ADR) quasi-static updates [@wang2018] are used to evolve the
-particle displacements. In addition, constructing and iterating over neighbor
+particle displacements in time. In addition, constructing and iterating over neighbor
 lists is handled through the `Neighbor` class, `Comm` communicaties particle
 fields for distributed memory simulations, and many options exist for
 per-particle, region-based, or global output.
 
-`CabanaPD` currently includes both bond-based and state-based PD force models
+`CabanaPD` currently includes both bond-based[@silling] and state-based[@silling2007] PD force models
 (PMB and LPS, respectively), as well as repulsive contact and DEM forces in the
 form of Johnson–Kendall–Roberts (JKR). For the PD models, variants with elastic
 behavior or elastic-perfectly-plastic mechanics are available, as well as an
 optional critical bond stretch failure criterion. The design of `CabanaPD`
-intends to make it easy to add additional models for mechanics and failure, as
+intends to make it easy to add models for mechanics and failure, as
 needed. Multi-material systems can be modeled using combinations of these force
 models with either averaged or explicit cross-terms. Additional utilities
 include application of particle-based boundary conditions and creation of
