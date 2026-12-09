@@ -73,7 +73,7 @@ without substantial development effort. In addition, many currently available
 packages exist as additions to larger computational frameworks, complicating the
 build, usage, or extension of the peridynamic capabilities themselves.
 
-## State of the field
+# State of the field
 
 Many high quality, scalable, open source codes exist for the peridynamic method;
 however, most are not GPU-capable [@pdlammps; @peridigm; @peridem; @moose].
@@ -103,7 +103,7 @@ We specifically note one final difference from the existing `PeriDEM` package
 capabilities.
 
 
-## Software Design
+# Software Design
 
 The design of `CabanaPD` centers around the fundamental physics for a
 peridynamics simulation discretized using particles: the force model defining
@@ -149,7 +149,7 @@ search, to accelerate neighbor search and/or iteration through the existing
 `nlohmann::json` library for input parsing; `HDF5` is optional for particle
 visualization.
 
-## Examples and performance
+# Examples and performance
 
  - Fig 1
     - Elastic wave
@@ -159,7 +159,7 @@ visualization.
  - Fig 2: Performance
  - Fig 3: Scaling
 
-## Research Impact Statement
+# Research Impact Statement
 
 `CabanaPD` has been used in research spanning mechanics of structural materials
 [@juneja2026] and biological structures [@cole2026]. The former focuses on
@@ -172,7 +172,7 @@ method implementation [@reeve2024]. Continuing work includes using `CabanaPD` to
 understand the mechanics and failure of fiber-reinforced composites, materials
 for fission and fusion energy, and more.
 
-## AI usage disclosure
+# AI usage disclosure
 
 AI tools were not used in writing this manuscript.
 
