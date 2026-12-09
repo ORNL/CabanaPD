@@ -151,13 +151,33 @@ visualization.
 
 # Examples and performance
 
- - Fig 1
-    - Elastic wave
-    - KW
+Figure 1 exemplifies `CabanaPD`'s capabilities across mechanics, fracture,
+contact, granular media, and thermomechanics. All problems shown are available
+in the repository. The elastic wave problem shows the final state of a
+prescribed initial Gaussian displacement. The Kalthoff-Winkler problem shows the
+strain energy density highlighting the characteristic crack angle from impact on
+a prenotched steel plate.
+
+![CabanaPD example problems: elastic wave, Kalthoff-Winkler, powder heap, fragmenting cylinder, thermal shock, and fiber composite.\label{fig1}](Fig1.png){width=100%}
+
+ - Missing descriptions: Fig 1
     - Fragmentation
+    - Thermomechanics
+    - Heap
     - Composite
- - Fig 2: Performance
- - Fig 3: Scaling
+
+As a representative problem, the Kalthoff Winkler problem was run across both
+the CPU and GPU on the OLCF Frontier machine. Both pair and state-based models
+are compared, with an approximate factor of two expense between the two on both
+hardware options.
+
+![CabanaPD performance on Frontier for the a) PMB pair model and b) LPS state-based model.\label{fig2}](Fig2.png){width=100%}
+
+Scaling up to 1000 nodes was also performed for both strong and weak tests on
+Frontier GPUs. Parallel efficiency of XXX was achieved across for this benchmark
+problem.
+
+![CabanaPD a) weak and b) strong scaling on Frontier.\label{fig2}](Fig2.png){width=100%}
 
 # Research Impact Statement
 
