@@ -77,7 +77,7 @@ without substantial development effort. In addition, many currently available
 packages exist as additions to larger computational frameworks, complicating the
 build, usage, or extension of the peridynamic capabilities themselves.
 
-## State of the field
+# State of the field
 
 Many high quality, scalable, open source codes exist for the peridynamic method;
 however, most are not GPU-capable [@pdlammps; @peridigm; @peridem; @moose].
@@ -107,7 +107,7 @@ We specifically note one final difference from the existing `PeriDEM` package
 capabilities.
 
 
-## Software Design
+# Software Design
 
 The design of `CabanaPD` centers around the fundamental components of a peridynamics simulation discretized using particles:
 The forces constituting the interaction between particles need to be defined and the displacement of the particles needs to be integrated in time.
@@ -152,17 +152,37 @@ search, to accelerate neighbor search and/or iteration through the existing
 `nlohmann::json` library for input parsing; `HDF5` is optional for particle
 visualization.
 
-## Examples and performance
+# Examples and performance
 
- - Fig 1
-    - Elastic wave
-    - KW
-    - Fragmentation
+Figure 1 exemplifies `CabanaPD`'s capabilities across mechanics, fracture,
+contact, granular media, and thermomechanics. All problems shown are available
+in the repository. The elastic wave problem shows the final state of a
+prescribed initial Gaussian displacement [@elastic-wave]. The Kalthoff-Winkler problem shows the
+strain energy density highlighting the characteristic crack angle from impact on
+a prenotched steel plate [@kalthoff-winkler].
+
+![CabanaPD example problems: elastic wave, Kalthoff-Winkler, powder heap, fragmenting cylinder, thermal shock, and fiber composite.\label{fig1}](Fig1.png){width=100%}
+
+ - Missing descriptions: Fig 1
+    - Fragmentation [@fragmentation]
+    - Thermomechanics [@thermomechanics]
+    - Heap
     - Composite
- - Fig 2: Performance
- - Fig 3: Scaling
 
-## Research Impact Statement
+As a representative problem, the Kalthoff Winkler problem was run across both
+the CPU and GPU on the OLCF Frontier machine. Both pair and state-based models
+are compared, with an approximate factor of two expense between the two on both
+hardware options.
+
+![CabanaPD performance on Frontier for the a) PMB pair model and b) LPS state-based model.\label{fig2}](Fig2.png){width=100%}
+
+Scaling up to 1000 nodes was also performed for both strong and weak tests on
+Frontier GPUs. Parallel efficiency of XXX was achieved across for this benchmark
+problem.
+
+![CabanaPD a) weak and b) strong scaling on Frontier.\label{fig3}](Fig3.png){width=100%}
+
+# Research Impact Statement
 
 `CabanaPD` has been used in research spanning mechanics of structural materials
 [@juneja2026] and biological structures [@cole2026]. The former focuses on
@@ -175,7 +195,7 @@ method implementation [@reeve2024]. Continuing work includes using `CabanaPD` to
 understand the mechanics and failure of fiber-reinforced composites, materials
 for fission and fusion energy, and more.
 
-## AI usage disclosure
+# AI usage disclosure
 
 AI tools were not used in writing this manuscript.
 
