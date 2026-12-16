@@ -67,7 +67,7 @@ $\mathcal{B}\subset \mathbb{R}^3$, the equation of motion for a material point
 
 $$
 \rho
-\frac{\partial^2 {\bf u}}{\partial t^2}({\bf x},t)
+\ddot{u}({\bf x},t)
 = \int_{\mathcal{H}_{\bf x}} {\bf f}({\bf x}^\prime, {\bf x},t) dV_{\bf x^\prime} + {\bf b}({\bf x},t),
 $$
 
