@@ -21,6 +21,7 @@
 
 #include <CabanaPD_Constants.hpp>
 #include <CabanaPD_Output.hpp>
+#include <CabanaPD_Types.hpp>
 
 namespace CabanaPD
 {
@@ -271,6 +272,8 @@ class Inputs
         double c =
             18.0 * min_K / ( pi * horizon * horizon * horizon * horizon );
 
+        auto kappa = getVector( "thermal_conductivity" );
+        double min_kappa = *std::min_element( kappa.begin(), kappa.end() );
         for ( int i = -( m + 1 ); i < m + 2; i++ )
         {
             // x-component of bond.
@@ -305,8 +308,10 @@ class Inputs
                                                typename ForceModel::
                                                    thermal_tag>::value )
                             {
-                                double coeff =
-                                    model.microconductivity_function( xi );
+                                // This avoids potential need for device data.
+                                double coeff = 9.0 / 2.0 * min_kappa /
+                                               CabanaPD::pi / horizon /
+                                               horizon / horizon;
                                 sum_ht += v_p * coeff / r2;
                             }
                         }
@@ -328,9 +333,19 @@ class Inputs
             dt_ht *= dt;
 
             // Does not currently support multi-material.
-            double cp = inputs.at( "specific_heat_capacity" )["value"];
-            double rho = inputs.at( "density" )["value"];
-            double dt_ht_crit = rho * cp / sum_ht;
+            auto cp = getVector( "specific_heat_capacity" );
+            auto rho = getVector( "density" );
+            if ( cp.size() != rho.size() )
+                Kokkos::abort(
+                    "Thermal simulations with multiple material models "
+                    "require density and specific_heat_capacity to "
+                    "be lists of the same length" );
+
+            std::vector<double> rho_cp( rho.size() );
+            for ( std::size_t i = 0; i < rho.size(); i++ )
+                rho_cp[i] = rho[i] * cp[i];
+            double dt_ht_crit =
+                *std::min_element( rho_cp.begin(), rho_cp.end() ) / sum_ht;
             compareCriticalTimeStep( "heat_transfer", dt_ht, dt_ht_crit );
         }
     }
@@ -393,6 +408,12 @@ class Inputs
                  ") is larger than estimated stable timestep for ", name, " (",
                  dt_crit_safety, "), using safety factor of ", safety_factor,
                  ".\n" );
+        }
+        else
+        {
+            log( std::cout, "Timestep (", dt,
+                 ") less than estimated stable timestep for ", name, " (",
+                 dt_crit_safety, ")" );
         }
         // Store in inputs.
         inputs["critical_timestep_" + name]["value"] = dt_crit_safety;

@@ -413,12 +413,19 @@ struct BaseDynamicTemperatureModel
         cp = ( model1.cp + model2.cp ) / 2.0;
     }
 
-    KOKKOS_INLINE_FUNCTION double microconductivity_function( double r ) const
+    KOKKOS_FUNCTION double operator()( MicroconductivityTag, const int,
+                                       const int, const double r ) const
     {
         if ( constant_microconductivity )
             return thermal_coeff;
         else
             return 4.0 * thermal_coeff * ( 1.0 - r / thermal_horizon );
+    }
+
+    KOKKOS_FUNCTION double operator()( HeatCapacityTag, const int,
+                                       const int ) const
+    {
+        return cp;
     }
 };
 
@@ -433,6 +440,7 @@ struct ThermalModel<DynamicTemperature, TemperatureType, NoFracture>
         ThermalModel<TemperatureDependent, TemperatureType, NoFracture>;
     using typename base_type::fracture_tag;
     using base_type::operator();
+    using base_heattransfer_type::operator();
 
     ThermalModel( const double _thermal_horizon, const TemperatureType _temp,
                   const double _alpha, const double _kappa, const double _cp,
@@ -467,6 +475,7 @@ struct ThermalModel<DynamicTemperature, TemperatureType, CriticalStretch>
     using base_type =
         ThermalModel<TemperatureDependent, TemperatureType, CriticalStretch>;
     using base_type::operator();
+    using base_heattransfer_type::operator();
 
     ThermalModel( const double _thermal_horizon, const double _s0,
                   const TemperatureType _temp, const double _alpha,

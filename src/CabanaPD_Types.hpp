@@ -108,6 +108,13 @@ struct DynamicTemperature : public TemperatureDependent
     using base_type = TemperatureDependent;
 };
 
+struct MicroconductivityTag
+{
+};
+struct HeatCapacityTag
+{
+};
+
 //! Static type checkers.
 template <class>
 struct is_temperature_dependent : public std::false_type
