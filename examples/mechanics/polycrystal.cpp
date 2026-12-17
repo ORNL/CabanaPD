@@ -146,7 +146,6 @@ void polycrystalExample( const std::string filename )
     // ====================================================
     auto rho = particles.sliceDensity();
     auto x = particles.sliceReferencePosition();
-    auto v = particles.sliceVelocity();
     auto f = particles.sliceForce();
     auto nofail = particles.sliceNoFail();
     auto type = particles.sliceType();

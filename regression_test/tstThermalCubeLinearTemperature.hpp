@@ -71,7 +71,6 @@ void test_thermal_cube_linear_temperature_single( ModelType )
     auto rho = particles.sliceDensity();
     auto x = particles.sliceReferencePosition();
     auto temp = particles.sliceTemperature();
-    auto type = particles.sliceType();
 
     auto init_functor = KOKKOS_LAMBDA( const int pid )
     {

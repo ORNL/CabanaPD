@@ -206,9 +206,7 @@ void computeEnergy( const ModelType& model, ForceType& force,
     {
         auto x = particles.sliceReferencePosition();
         auto u = particles.sliceDisplacement();
-        auto f = particles.sliceForce();
         auto W = particles.sliceStrainEnergy();
-        auto vol = particles.sliceVolume();
 
         // Reset energy.
         Cabana::deep_copy( W, 0.0 );

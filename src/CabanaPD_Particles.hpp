@@ -257,7 +257,6 @@ class Particles<MemorySpace, PMB, TemperatureIndependent, BaseOutput, Dimension>
 
         resize( num_particles + num_previous, 0, create_frozen );
 
-        auto x = sliceReferencePosition();
         auto v = sliceVelocity();
         auto f = sliceForce();
         auto type = sliceType();
