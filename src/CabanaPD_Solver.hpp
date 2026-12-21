@@ -611,6 +611,12 @@ class Solver
         return global;
     }
 
+    void heatTransfer( const double dt )
+    {
+        computeHeatTransfer( force_model, *heat_transfer, particles, *neighbor,
+                             dt );
+    }
+
     int num_steps;
     int output_frequency;
     bool output_reference;
