@@ -98,7 +98,6 @@ void fragmentingCylinderExample( const std::string filename )
         auto rho = particles.sliceDensity();
         auto x = particles.sliceReferencePosition();
         auto v = particles.sliceVelocity();
-        auto f = particles.sliceForce();
         auto dx = particles.dx;
 
         double vrmax = inputs["max_radial_velocity"];
@@ -148,7 +147,6 @@ void fragmentingCylinderExample( const std::string filename )
         auto rho = particles.sliceDensity();
         auto x = particles.sliceReferencePosition();
         auto v = particles.sliceVelocity();
-        auto f = particles.sliceForce();
 
         double vrmax = inputs["max_radial_velocity"];
         double vrmin = inputs["min_radial_velocity"];

@@ -97,7 +97,6 @@ void kalthoffWinklerExample( const std::string filename )
     auto rho = particles.sliceDensity();
     auto x = particles.sliceReferencePosition();
     auto v = particles.sliceVelocity();
-    auto f = particles.sliceForce();
 
     double dx = particles.dx[0];
     double v0 = inputs["impactor_velocity"];

@@ -105,7 +105,6 @@ void testHertzianJKRContact( const std::string filename )
     // ====================================================
     auto rho = particles.sliceDensity();
     auto v = particles.sliceVelocity();
-    auto vo = particles.sliceVolume();
 
     auto init_functor = KOKKOS_LAMBDA( const int p )
     {
