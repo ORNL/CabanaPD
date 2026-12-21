@@ -253,6 +253,11 @@ class Inputs
         // Support for multi-material: find the minimum density-bulk modulus
         // ratio for the correct critical timestep.
         auto rho = getVector( "density" );
+        if ( K.size() != rho.size() )
+            Kokkos::abort(
+                "Simulations with multiple material models require density and "
+                "bulk_modulus (or elastic_modulus) to be lists of the same "
+                "length" );
         std::vector<double> rho_over_K( rho.size() );
         for ( std::size_t i = 0; i < rho.size(); i++ )
             rho_over_K[i] = rho[i] / K[i];
